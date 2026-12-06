@@ -6,3 +6,9 @@ peerDependencyRules:
     "@typescript-eslint/tsconfig-utils@8.74.0>typescript": "7.0.2"
     "@typescript-eslint/typescript-estree@8.74.0>typescript": "7.0.2"
     "@typescript-eslint/utils@8.74.0>typescript": "7.0.2"
+
+allowBuilds:
+  "@parcel/watcher@2.6.0": true
+  "@swc/core@1.15.3": true
+  "cbor-extract@2.2.3": true
+  "esbuild@0.28.2": true
