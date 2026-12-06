@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "rootDir": ".",
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo-build"
+  },
+  "extends": "./tsconfig.json",
+  "include": ["index.js"]
+}

@@ -1,12 +1,40 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowJs": true,
+    "checkJs": true,
     "declaration": true,
-    "emitDeclarationOnly": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noErrorTruncation": true,
     "outDir": "dist",
-    "target": "esnext"
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "strictNullChecks": true,
+    "target": "ESNext",
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo",
+    "types": ["node", "jest"],
+    "useUnknownInCatchVariables": true
   },
-  "include": ["index.js"]
+  "exclude": ["dist", "node_modules", "test/.output"],
+  "include": [
+    "*.ts",
+    "*.mts",
+    "**/*.js",
+    "**/*.ts",
+    "**/*.cjs",
+    "**/*.cts",
+    "**/*.mjs",
+    "**/*.mts",
+    "**/*.jsx",
+    "**/*.tsx",
+    "index.js"
+  ]
 }

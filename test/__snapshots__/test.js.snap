@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`converts a dynamically imported aml file 1`] = `
 {
@@ -33,7 +33,7 @@ exports[`converts a dynamically imported aml file 1`] = `
 
 exports[`converts an aml file 1`] = `
 {
-  "events": Array [
+  "events": [
     {
       "type": "header",
       "value": "My Birthday",

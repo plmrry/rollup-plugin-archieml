@@ -3,10 +3,10 @@ import fs from "node:fs";
 const pkg = JSON.parse(fs.readFileSync("./package.json").toString());
 
 export default {
+  external: [...Object.keys(pkg.dependencies), "node:path"],
   input: "index.js",
-  external: [...Object.keys(pkg.dependencies), "path"],
   output: [
-    { file: pkg.main, format: "cjs", exports: "auto" },
+    { exports: "auto", file: pkg.main, format: "cjs" },
     { file: pkg.exports["."].import, format: "es" },
   ],
 };

@@ -1,10 +1,8 @@
-import vm from "vm";
-import { dirname } from "path";
-import { fileURLToPath } from "url";
+import vm from "node:vm";
 import { rollup } from "rollup";
-import archieml from "..";
+import archieml from "rollup-plugin-archieml";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const __dirname = import.meta.dirname;
 
 test("converts an aml file", async () => {
   const bundle = await rollup({
@@ -14,16 +12,18 @@ test("converts an aml file", async () => {
   const {
     output: [{ code }],
   } = await bundle.generate({
-    format: "esm",
     exports: "default",
+    format: "esm",
   });
   const mod = new vm.SourceTextModule(code);
-  await mod.link(() => {});
+  await mod.link((specifier) => {
+    throw new Error("Unexpected import " + specifier);
+  });
   await mod.evaluate();
-  expect(mod.namespace.default).toMatchSnapshot();
+  expect(Reflect.get(mod.namespace, "default")).toMatchSnapshot();
 });
 
-test.only("converts a dynamically imported aml file", async () => {
+test("converts a dynamically imported aml file", async () => {
   const bundle = await rollup({
     input: `${__dirname}/fixtures/dynamic-import/index.js`,
     plugins: [archieml()],

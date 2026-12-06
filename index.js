@@ -1,11 +1,11 @@
 // @ts-check
-import { extname } from "path";
+import path from "node:path";
 import { createFilter } from "@rollup/pluginutils";
 import { archieml as amlParser } from "archieml";
 
 /**
  * @typedef {import('@rollup/pluginutils').FilterPattern} FilterPattern
- * @typedef {import('vite').Plugin} Plugin
+ * @typedef {import('rollup').Plugin} Plugin
  * @typedef {{ include?: FilterPattern; exclude?: FilterPattern }} RollupArchieMLOptions
  */
 
@@ -20,7 +20,7 @@ export default function archieml(options = {}) {
     name: "archieml",
     transform(code, id) {
       if (!filter(id)) return null;
-      const ext = extname(id);
+      const ext = path.extname(id);
       if (ext !== `.aml`) return null;
       const parsed = amlParser.load(code);
       return {
