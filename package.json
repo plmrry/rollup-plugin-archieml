@@ -32,7 +32,7 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
-    "build": "tsc -p tsconfig.build.json && rollup -c",
+    "build": "tsc --build tsconfig.build.json --force && rollup -c",
     "format": "pnpm .oxfmt && pnpm .oxlint",
     "prepare": "rm -rf dist && pnpm run build",
     "pretest": "pnpm run prepare",
