@@ -1,5 +1,8 @@
 minimumReleaseAge: 0
 
+allowedDeprecatedVersions:
+  node-domexception: "1.0.0"
+
 peerDependencyRules:
   allowedVersions:
     "@typescript-eslint/project-service@8.74.0>typescript": "7.0.2"
