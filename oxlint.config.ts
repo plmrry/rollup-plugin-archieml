@@ -6,6 +6,7 @@ export default defineConfig({
     es2026: true,
     node: true,
   },
+  ignorePatterns: ["/.archive/**"],
   jsPlugins: ["eslint-plugin-perfectionist"],
   options: {
     typeAware: true,

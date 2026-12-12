@@ -23,7 +23,7 @@
     "types": ["node", "jest"],
     "useUnknownInCatchVariables": true
   },
-  "exclude": ["dist", "node_modules", "test/.output"],
+  "exclude": ["dist", "node_modules", "test/.output", ".archive"],
   "include": [
     "*.ts",
     "*.mts",

@@ -1,9 +1,10 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
+  ignorePatterns: ["/.archive/**"],
   overrides: [
     {
-      excludes: ["**/*.json", "**/*.jsonc"],
+      excludeFiles: ["**/*.json", "**/*.jsonc"],
       files: [
         "**/*.cjs",
         "**/*.cts",

@@ -15,3 +15,16 @@ allowBuilds:
   "@swc/core@1.15.3": true
   "cbor-extract@2.2.3": true
   "esbuild@0.28.2": true
+addMissingPeerTypes: true
+dangerouslyAllowAllBuilds: true
+pmOnFail: ignore
+minimumReleaseAgeStrict: false
+overrides:
+  "@vercel/*>next": "*"
+  "@typescript-eslint/*>typescript": "*"
+permissions:
+  ai:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
