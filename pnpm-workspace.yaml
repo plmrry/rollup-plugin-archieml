@@ -1,30 +1,27 @@
-minimumReleaseAge: 0
-
-allowedDeprecatedVersions:
-  node-domexception: "1.0.0"
-
-peerDependencyRules:
-  allowedVersions:
-    "@typescript-eslint/project-service@8.74.0>typescript": "7.0.2"
-    "@typescript-eslint/tsconfig-utils@8.74.0>typescript": "7.0.2"
-    "@typescript-eslint/typescript-estree@8.74.0>typescript": "7.0.2"
-    "@typescript-eslint/utils@8.74.0>typescript": "7.0.2"
-
-allowBuilds:
-  "@parcel/watcher@2.6.0": true
-  "@swc/core@1.15.3": true
-  "cbor-extract@2.2.3": true
-  "esbuild@0.28.2": true
 addMissingPeerTypes: true
+allowBuilds:
+  '@parcel/watcher@2.6.0': true
+  '@swc/core@1.15.3': true
+  cbor-extract@2.2.3: true
+  esbuild@0.28.2: true
+allowedDeprecatedVersions:
+  node-domexception: 1.0.0
 dangerouslyAllowAllBuilds: true
-pmOnFail: ignore
+minimumReleaseAge: 0
 minimumReleaseAgeStrict: false
 overrides:
-  "@vercel/*>next": "*"
-  "@typescript-eslint/*>typescript": "*"
+  '@typescript-eslint/*>typescript': '*'
+  '@vercel/*>next': '*'
+peerDependencyRules:
+  allowedVersions:
+    '@typescript-eslint/project-service@8.74.0>typescript': 7.0.2
+    '@typescript-eslint/tsconfig-utils@8.74.0>typescript': 7.0.2
+    '@typescript-eslint/typescript-estree@8.74.0>typescript': 7.0.2
+    '@typescript-eslint/utils@8.74.0>typescript': 7.0.2
 permissions:
   ai:
     skills: true
+pmOnFail: ignore
 skills:
   dirs:
     - .agents/skills

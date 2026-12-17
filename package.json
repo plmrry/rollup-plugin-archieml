@@ -32,8 +32,9 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "tsc --build tsconfig.build.json --force && rollup -c",
-    "format": "pnpm .oxfmt && pnpm .oxlint",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "prepare": "rm -rf dist && pnpm run build",
     "pretest": "pnpm run prepare",
     "release": "npm publish",
@@ -75,7 +76,7 @@
     "portless": "latest",
     "rollup": "latest",
     "ts-morph": "latest",
-    "turbo": "2.11.14",
+    "turbo": "2.11.17",
     "typescript": "latest",
     "vite": "latest"
   },
@@ -87,7 +88,8 @@
   },
   "devEngines": {
     "cpu": {
-      "name": "arm64"
+      "name": "arm64",
+      "onFail": "ignore"
     },
     "os": {
       "name": "darwin",
@@ -97,12 +99,12 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {
